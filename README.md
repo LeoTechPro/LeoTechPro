@@ -1,55 +1,20 @@
-# Leonid Kokorev / LeoTechPro
+# Леонид Кокорев · LeoTechPro
 
-**DevOps / SRE / AI Automation / Operational Engineering**
+**Ведущий инженер тестовых стендов Мосбиржи (MOEX) и разработчик intData.pro.** Занимаюсь сопровождением систем, интеграциями и прикладной ИИ-автоматизацией.
 
-I build reliable technical contours: infrastructure, automation, monitoring, agent workflows, and knowledge-driven operations.
+На Мосбирже сопровождаю тестовые стенды торговой системы ASTS: готовлю окружения к клиентскому тестированию, устанавливаю обновления и разбираю сбои. В [intData.pro](https://intdata.pro/) разрабатываю веб-сервисы, API и инструменты, которые убирают ручные шаги из рабочих процессов.
 
-Работаю на стыке эксплуатации, автоматизации и организационного порядка: стабилизирую сервисы, собираю AI-контуры под контролем, убираю ручной хаос из процессов и превращаю разрозненные инструменты в рабочую систему.
+## Избранные проекты
 
-## Что я делаю
+| Проект | Что можно посмотреть |
+| --- | --- |
+| [intData Bridge](https://intdata.pro/bridge/) | Слой интеграций для сервисов и ИИ-агентов. [Инженерный разбор](https://intdata.pro/blog/why-we-built-bridge/): зачем мы заменили разрозненные MCP-подключения одним шлюзом. |
+| Пункт Б: [кабинет специалиста](https://intdata.pro/projects/punkt-b/lk/) и [клиентский портал](https://intdata.pro/projects/punkt-b/go/) | Две стороны одной платформы: специалист ведёт клиентов и работает с результатами, а клиент проходит диагностики в отдельном интерфейсе. |
 
-- выстраиваю эксплуатационный контур для сервисов и внутренних платформ;
-- автоматизирую рутину через Python, Telegram, AI-агентов и интеграции;
-- собираю мониторинг, алерты, runbook-подход и понятные точки контроля;
-- соединяю инфраструктуру, процессы и знания так, чтобы система жила не только "в головах";
-- подключаюсь там, где нужен сильный технический слой без лишней бюрократии.
+## Материалы на GitHub
 
-## Фокус и стек
+[Документация](./docs/) · [Лаборатория](./lab/) · [Учебные работы](./edu/) · [Архив](./archive/)
 
-**Core:** Linux, Docker, Python, PostgreSQL, Bash  
-**Operations:** monitoring, alerting, CI/CD, service hardening, incident response  
-**Automation:** Telegram bots, integrations, internal tooling, workflow automation  
-**AI contour:** Codex, Gemini, agent workflows, knowledge systems, controlled AI usage  
-**Experience context:** support engineering, infrastructure operations, process ownership, technical coordination
+**Технический фокус:** Linux, Docker, Python/Bash, SQL и PostgreSQL, мониторинг, API и MCP-интеграции.
 
-## Публичные материалы
-
-Вся инженерная база знаний и практические наработки структурированы по разделам:
-
-- [**Docs**](./docs/) — статьи, шпаргалки и техническая документация.
-- [**Lab**](./lab/) — практические лаборатории, примеры кода и интеграции.
-- [**Edu**](./edu/) — учебные курсы и выполненные задания.
-- [**Archive**](./archive/) — архивные проекты, старые скрипты и decommissioned code snapshot кейсы.
-
-## Публичные проекты
-
-### [intTools](https://github.com/LeoTechPro/intTools)
-
-Инфраструктурный репозиторий инструментов и автоматизации: shared tooling, gates, codex- и probe-утилиты, внутренние ops-пайплайны и поддержка команды.
-
-
-## Сейчас мне особенно интересны
-
-- AI-assisted operations и agent workflows;
-- надёжные внутренние инструменты вместо ручного хаоса;
-- observability и operational design;
-- knowledge-driven automation и second-brain-подход;
-- практический DevOps без декоративной "инфраструктурщины".
-
-## Контакты
-
-- GitHub: [LeoTechPro](https://github.com/LeoTechPro)
-- Telegram: [@PROintData](https://t.me/PROintData)
-- LinkedIn: [leotechru](https://www.linkedin.com/in/leotechru/)
-- Habr Career: [leotechru](https://career.habr.com/leotechru)
-- Habr: [leotechru](https://habr.com/ru/users/leotechru)
+[Резюме и портфолио](https://leonid.pro/) · [Telegram](https://t.me/PROintData) · [Habr Career](https://career.habr.com/leotechru) · [LinkedIn](https://www.linkedin.com/in/leotechru/)
