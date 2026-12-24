@@ -4,7 +4,7 @@
 
 Ведущий инженер тестовых стендов Московской биржи (MOEX) и основатель [intData.pro](https://intdata.pro/). Более шести лет коммерческого опыта в сопровождении информационных систем, эксплуатации, интеграциях и автоматизации. Сегодня мой основной фокус — прикладной ИИ: агенты, инструменты, API и надёжное встраивание автоматизации в реальные рабочие процессы.
 
-[Резюме и портфолио](https://leonid.pro/) · [Telegram](https://t.me/PROintData) · [Habr Career](https://career.habr.com/leotechru) · [LinkedIn](https://www.linkedin.com/in/leotechru/)
+[Резюме и портфолио](https://leonid.pro/) · [Telegram](https://t.me/PROintData) · [Habr Career](https://career.habr.com/leotechpro) · [LinkedIn](https://www.linkedin.com/in/leotechru/)
 
 ## Чем занимаюсь
 
@@ -77,6 +77,6 @@
 
 - [Личный сайт и резюме](https://leonid.pro/)
 - [Telegram — @PROintData](https://t.me/PROintData)
-- [Habr Career](https://career.habr.com/leotechru) · [Habr](https://habr.com/ru/users/leotechru)
+- [Habr Career](https://career.habr.com/leotechpro) · [Habr](https://habr.com/ru/users/leotechru)
 - [LinkedIn](https://www.linkedin.com/in/leotechru/)
 - [GitHub](https://github.com/LeoTechPro)
