@@ -1,0 +1,27 @@
+Rendered excerpt of actual terminal output, 25 Dec 2026 UTC; not an OS screenshot. Link-local addresses omitted.
+Docker Swarm | 1 manager and 2 workers | local WSL2
+
+host network namespace differs: yes
+Docker binaries: Docker version 29.1.3, build 29.1.3-0ubuntu3~24.04.2
+parent network before: lo               DOWN           00:00:00:00:00:00 <LOOPBACK> ;
+node manager r1@if4           UP             10.77.0.1/24
+node worker1 r2@if6           UP             10.77.0.2/24
+node worker2 r3@if8           UP             10.77.0.3/24
+29.1.3
+29.1.3
+29.1.3
+This node joined a swarm as a worker.
+This node joined a swarm as a worker.
+docker node ls (actual manager)
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+9vh9xonnwd5p60dblxztl0oj3 *   manager    Ready     Active         Leader           29.1.3
+lmysjv0qqwbs2mcrw4y5phh7x     worker1    Ready     Active                          29.1.3
+jdn7x2vye7chdmwdcqor4h9f9     worker2    Ready     Active                          29.1.3
+node count=3
+roles: manager: swarm=active manager=true
+worker1: swarm=active manager=false
+worker2: swarm=active manager=false
+PASS: 1 manager/2 workers Ready Active in independent local network namespaces.
+cleanup: own swarm nodes and daemons only
+own daemon processes remaining=0
+runtime directory removed; private logs preserved

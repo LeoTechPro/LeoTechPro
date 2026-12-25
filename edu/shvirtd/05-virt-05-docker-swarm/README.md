@@ -1,30 +1,56 @@
 # SHVIRTD-38 · Docker Swarm
 
-**Черновик для самопроверки, а не отчёт о развёрнутом кластере.** Задание: [Нетология, 3737139](https://netology.ru/profile/program/shvirtd-38/lessons/699245/lesson_items/3737139), [условия](https://github.com/netology-code/virtd-homeworks/tree/shvirtd-1/05-virt-05-docker-swarm).
+[Задание Нетологии, 3737139](https://netology.ru/profile/program/shvirtd-38/lessons/699245/lesson_items/3737139) · [Условия](https://github.com/netology-code/virtd-homeworks/tree/shvirtd-1/05-virt-05-docker-swarm).
 
-Всё занятие является **добровольной самопроверкой**: преподаватель его не проверяет, выполнение не влияет на завершение модуля. Поэтому облачные ресурсы для этой практики создавать только при желании отдельно отработать Swarm, не ради зачёта.
+Это добровольная самопроверка. **25.12.2026 выполнена локальная практическая альтернатива**: настоящий кластер Docker Swarm из трёх независимых Docker Engine (одна manager и две worker) в изолированных сетевых пространствах WSL2. Три отдельные ВМ в Yandex Cloud не создавались; это отличается от исходного требования задания 1.
 
-## Задача 1 · Кластер из 3 ВМ
+## Задача 1 · Локальный кластер из трёх узлов
 
-План: три отдельные ВМ в Yandex Cloud в одной учебной сети, Docker Engine на каждой. Одна manager, две worker. Для обмена между узлами нужны TCP 2377, TCP/UDP 7946 и UDP 4789; правила сети ограничить внутренней сетью кластера. Не открывать Swarm и токены в интернет. Проверить учебный грант и стоимость, не использовать production.
+### Среда и изоляция
 
-На manager (подставить его частный IP):
+- Windows, Ubuntu 24.04.4 LTS в WSL2, Linux amd64.
+- Docker Engine 29.1.3 из официального пакета Ubuntu `docker.io_29.1.3-0ubuntu3~24.04.2_amd64.deb` (SHA-256 `bd5c22d42d4ce3021958b7a8d627701597f61a1a9867ba83fe3c841f04991e3a`).
+- Пакеты Docker, containerd, runc, iptables и библиотеки скачаны через apt и распакованы в отдельный временный каталог. Системная установка, глобальный Docker Desktop и системная служба Docker не использовались.
+- В отдельном пространстве сети создан приватный bridge, затем три независимых сетевых пространства и UTS (имена узлов) с адресами `10.77.0.1`, `10.77.0.2`, `10.77.0.3`. У каждого экземпляра dockerd свой Unix socket, data-root, exec-root и pidfile. Хостовая сеть и внешние порты не использовались.
+
+### Команды Swarm
+
+На manager через его выделенный Unix socket выполнен `docker swarm init` с адресом `10.77.0.1`:
+
 ```bash
-docker swarm init --advertise-addr <MANAGER_PRIVATE_IP>
-docker swarm join-token worker
+docker swarm init --advertise-addr 10.77.0.1 \
+  --listen-addr 10.77.0.1:2377 --data-path-addr 10.77.0.1
+docker swarm join-token -q worker
 ```
-На каждом из worker выполнить команду, выведенную manager (не публиковать join token):
-```bash
-docker swarm join --token <WORKER_TOKEN> <MANAGER_PRIVATE_IP>:2377
-```
+
+Команда присоединения выполнена по одному разу на выделенных worker с их адресами `10.77.0.2` и `10.77.0.3`; токен передавался только в приватной сети и не записан в отчёт. Все команды использовали Unix socket соответствующего dockerd.
+
 На manager:
+
 ```bash
 docker node ls
 ```
-Ожидаемый результат: три Ready узла, 1 Leader и 2 worker. Фактический вывод **не подтверждён**; вывод не выдумывается.
+
+Фактический результат (25.12.2026, время испытания около 11:29 UTC):
+
+```text
+ID                            HOSTNAME   STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+9vh9xonnwd5p60dblxztl0oj3 *   manager    Ready     Active         Leader           29.1.3
+lmysjv0qqwbs2mcrw4y5phh7x     worker1    Ready     Active                          29.1.3
+jdn7x2vye7chdmwdcqor4h9f9     worker2    Ready     Active                          29.1.3
+node count=3
+roles: manager: swarm=active manager=true
+worker1: swarm=active manager=false
+worker2: swarm=active manager=false
+PASS: 1 manager/2 workers Ready Active in independent local network namespaces.
+```
+
+Проверка подтверждает три настоящих узла Swarm в состоянии Ready/Active, ровно один Leader и два worker. Это не три облачные виртуальные машины.
+
+После проверки выполнен `docker swarm leave --force` только через Unix sockets собственных узлов. Три выделенных dockerd остановлены; собственные runtime-каталоги, скачанные пакеты и распакованные бинарники удалены. Повторная проверка: процессов dockerd и containerd нет, глобального сокета Docker и приватного временного bridge в основной сети нет; Docker Desktop не запускался. Журнал и сценарий воспроизведения сохранены локально.
+
+[Фактический вывод (текст)](evidence/swarm-local.txt) · [Визуальная выдержка терминального вывода](evidence/swarm-local.png). Изображение является отрисованной выдержкой подлинного терминального вывода, не снимком экрана ОС.
 
 ## Задачи 2 и 3 — необязательные
 
-Деплой Python-проекта из предыдущего ДЗ и Terraform/Ansible/Grafana не заявляются выполненными. Удалить ненужные ресурсы после реальной практики; проект не разворачивался в ходе подготовки этой записи.
-
-[Предыдущая подтверждённая практика Docker Compose](../05-virt-03-docker-intro/README.md) отдельно, не доказательство кластерной работы. Сохранить фактический вывод docker node ls и при наличии подлинные скриншоты перед отправкой самопроверки.
+Деплой Python-проекта, Terraform/Ansible и Grafana не выполнялись. [Фактически выполненная предыдущая практика Docker](../05-virt-04-docker-in-practice/README.md) и [собственный fork](https://github.com/LeoTechPro/shvirtd-example-python) доступны отдельно.
