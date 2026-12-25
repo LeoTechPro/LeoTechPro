@@ -1,0 +1,42 @@
+Rendered excerpt of actual terminal output, 25 Dec 2026 UTC; not an OS screenshot.
+Task 4 | External HTTP and cloud MySQL (public IPs redacted)
+
+NAME                                     IMAGE                        COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+shvirtd-example-python-db-1              mysql:8                      "docker-entrypoint.sтАж"   db              28 seconds ago   Up 26 seconds (healthy)   3306/tcp, 33060/tcp
+shvirtd-example-python-ingress-proxy-1   nginx:latest                 "/docker-entrypoint.тАж"   ingress-proxy   28 seconds ago   Up 26 seconds
+shvirtd-example-python-reverse-proxy-1   haproxy:2.4                  "docker-entrypoint.sтАж"   reverse-proxy   28 seconds ago   Up 26 seconds             127.0.0.1:8080->8080/tcp
+shvirtd-example-python-web-1             shvirtd-example-python-web   "uvicorn main:app --тАж"   web             28 seconds ago   Up Less than a second
+
+cloud source head=1dfc03f702182666485000b17dc1bf0001d4ff75
+origin=https://github.com/LeoTechPro/shvirtd-example-python.git
+
+cloud ingress listen=0.0.0.0:8090
+curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+"TIME: 2026-12-25 11:14:54, IP: 127.0.0.1"
+baseline SQL before external request:
+id    request_date    request_ip
+1    2026-12-25 11:14:54    127.0.0.1
+READY_FOR_EXTERNAL_TEST
+
+External GET from intData-PC to http://[public-vm-IP]:8090/
+"TIME: 2026-12-25 11:14:59, IP: [redacted-client-IP]"
+HTTP=200
+
+SQL after external GET:
+Database
+information_schema
+mysql
+performance_schema
+sys
+virtd
+Tables_in_virtd
+requests
+id    request_date    request_ip
+1    2026-12-25 11:14:54    127.0.0.1
+2    2026-12-25 11:14:59    [redacted-client-IP]
+web=172.20.0.5
+db=172.20.0.10
+cloud containers after down=0
+port8090 after down=0

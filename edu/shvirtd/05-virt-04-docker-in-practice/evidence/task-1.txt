@@ -1,0 +1,8 @@
+Rendered excerpt of actual terminal output, 25 Dec 2026 UTC; not an OS screenshot.
+Task 1 | Python image build
+
+fork_head=1dfc03f702182666485000b17dc1bf0001d4ff75
+#11 writing image sha256:6051084122c83b4ad6de90844c74a1d414f497a2fc12c5d6bf0fdc3856ad1b05 done
+#11 naming to docker.io/library/shvirtd-python:netology-04-20261225 done
+ImageID=sha256:6051084122c83b4ad6de90844c74a1d414f497a2fc12c5d6bf0fdc3856ad1b05 CMD=["uvicorn","main:app","--host","0.0.0.0","--port","5000"] bytes=280313086
+imports OK

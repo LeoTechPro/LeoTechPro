@@ -1,0 +1,26 @@
+Rendered excerpt of actual terminal output, 25 Dec 2026 UTC; not an OS screenshot.
+Task 3 | Compose and MySQL (VM loopback)
+
+NAME                                        IMAGE                           COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+netology04_local_20261225-db-1              mysql:8                         "docker-entrypoint.sтАж"   db              27 seconds ago   Up 26 seconds (healthy)   3306/tcp, 33060/tcp
+netology04_local_20261225-ingress-proxy-1   nginx:latest                    "/docker-entrypoint.тАж"   ingress-proxy   27 seconds ago   Up 26 seconds
+netology04_local_20261225-reverse-proxy-1   haproxy:2.4                     "docker-entrypoint.sтАж"   reverse-proxy   27 seconds ago   Up 26 seconds             127.0.0.1:8080->8080/tcp
+netology04_local_20261225-web-1             netology04_local_20261225-web   "uvicorn main:app --тАж"   web             27 seconds ago   Up Less than a second
+
+local curl:
+curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+curl: (22) The requested URL returned error: 503
+"TIME: 2026-12-25 10:32:39, IP: 127.0.0.1"
+
+SQL:
+Database
+information_schema
+mysql
+performance_schema
+sys
+virtd
+Tables_in_virtd
+requests
+id    request_date    request_ip
+1    2026-12-25 10:32:39    127.0.0.1

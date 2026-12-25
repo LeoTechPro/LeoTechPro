@@ -1,0 +1,16 @@
+Rendered excerpt of actual terminal output, 25 Dec 2026 UTC; not an OS screenshot.
+Task 6 | Dive, Docker archive and extracted Terraform
+
+dive 0.13.1
+Digest: sha256:6d6999dfef9c3b8c2e2b34bd13cd8c5f856b17565933d505c62add4893891a0f
+ImageID=sha256:6e99b12e8ae2043abc6d0c27b9080a41b19465bcdef2b32c4cab9352d0ba0704 RepoDigests=["hashicorp/terraform@sha256:6d6999dfef9c3b8c2e2b34bd13cd8c5f856b17565933d505c62add4893891a0f"] platform=linux/amd64 RootFS=["sha256:75f1d9657d880da5f75298e8f40e9928bb6e260c50d26f97af196845307e3064","sha256:91c28ab1a2fcf5fae5ee08b037ba8a038191638cba9b9c6fa84847115972ddbe","sha256:9520cd07f33338e57c51f4de9a8b89aa62303375c75fb54b84c1f1bbd5db0110","sha256:a5bd57a1e1648d9cc9a761a634354cade3bbfd4e8bc17e27b219b645bcc3685e"]
+de7c36bea6b1afe29b88a5df37be21fae53ce41796d1e7daa921f54dc8f4c1c5  terraform-image.tar
+archive bytes=158365184
+layer count: 4
+3 {'index': 3, 'id': 'blobs', 'digestId': 'sha256:a5bd57a1e1648d9cc9a761a634354cade3bbfd4e8bc17e27b219b645bcc3685e', 'sizeBytes': 129527970, 'command': 'COPY dist/linux/amd64/terraform /bin/terraform # buildkit'}
+
+DIVE selected layer: 3 COPY dist/linux/amd64/terraform /bin/terraform # buildkit
+Exact member: bin/terraform size= 129527970
+Extracted SHA256: 1adb12a74e822f9e41db5716c1b07e361bd488aaf984d5bb6b315ec07b2b7525
+Terraform v1.17.3
+on linux_amd64
